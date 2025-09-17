@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập JS Buổi 5</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="bg-[#EDF2F9]">
+    <div class="mx-auto mt-7 w-[1000px] flex">
+        <div class="w-1/6 bg-[#ECF0F3] custom__shadow z-10 p-[20px] flex flex-col gap-[10px]">
+            <button onclick="showTab(1)"
+                class="sidebar-btn active-btn cursor-pointer h-[35px] rounded-[3px] custom__shadow flex items-center justify-center">
+                <p>📒Bài 1</p>
+            </button>
+            <button onclick="showTab(2)"
+                class="sidebar-btn cursor-pointer h-[35px] rounded-[3px] custom__shadow flex items-center justify-center">
+                <p>📒Bài 2</p>
+            </button>
+            <button onclick="showTab(3)"
+                class="sidebar-btn cursor-pointer h-[35px] rounded-[3px] custom__shadow flex items-center justify-center">
+                <p>📒Bài 3</p>
+            </button>
+            <button onclick="showTab(4)"
+                class="sidebar-btn cursor-pointer h-[35px] rounded-[3px] custom__shadow flex items-center justify-center">
+                <p>📒Bài 4</p>
+            </button>
+        </div>
+        <div class="w-5/6 gradient__bg shadow-2xl z-0 rounded-r-xl">
+            <!-- Bai 1 -->
+            <div class="m-[20px]" id="tab1">
+                <h1 class="text-2xl">🏫 Quản lý tuyển sinh</h1>
+                <div>
+                    <img src="./img/bai1.png" alt="" class="mt-4 border-2 border-black">
+                </div>
+                <div class="grid grid-cols-3 gap-x-6 gap-y-4 mt-4">
+                    <input type="number" placeholder="Điểm chuẩn" id="diemChuan"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+
+                    <select id="khuVuc"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white transition-all duration-300 bg-[#ECF0F3]">
+                        <option value="">Chọn khu vực</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="X">X</option>
+                    </select>
+
+                    <select id="doiTuong"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white transition-all duration-300 bg-[#ECF0F3]">
+                        <option value="">Chọn đối tượng</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="0">0</option>
+                    </select>
+
+                    <input type="number" placeholder="Điểm môn thứ 1" id="diemMon1"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                    <input type="number" placeholder="Điểm môn thứ 2" id="diemMon2"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                    <input type="number" placeholder="Điểm môn thứ 3" id="diemMon3"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                </div>
+
+                <div class="flex mt-4 items-center gap-6">
+                    <button type="button" id="btnKetQua"
+                        class="cursor-pointer text-white bg-blue-700 hover:bg-blue-800 rounded-full px-10 py-2.5">Kết
+                        quả</button>
+                    <div class="bg-[#D1E7DD] border border-[#BADBCC] rounded-md h-[70px] flex-1 flex items-center p-4">
+                        <p class="text-[#0F5132]" id="result1">👉</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Bai2 -->
+            <div class="m-[20px] hidden" id="tab2">
+                <h1 class="text-2xl">🔋 Tính tiền điện</h1>
+                <div>
+                    <img src="./img/bai2.png" alt="" class="mt-4 border-2 border-black">
+                </div>
+                <div class="grid grid-cols-2 gap-x-6 gap-y-4 mt-4">
+                    <input type="text" placeholder="Nhập họ tên" id="hoTen2"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                    <input type="number" placeholder="Nhập số kw" id="kw"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                </div>
+
+                <div class="flex mt-4 items-center gap-6">
+                    <button type="button" id="tinhTienDien" onclick="handleTinhTienDien()"
+                        class="cursor-pointer text-white bg-blue-700 hover:bg-blue-800 rounded-full px-10 py-2.5">Tính
+                        tiền điện</button>
+                    <div class="bg-[#D1E7DD] border border-[#BADBCC] rounded-md h-[70px] flex-1 flex items-center p-4">
+                        <p id="result2" class="text-[#0F5132]">👉</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Bai 3 -->
+            <div class="m-[20px] hidden" id="tab3">
+                <h1 class="text-2xl">💰 Tính thuế thu nhập cá nhân</h1>
+                <div>
+                    <img src="./img/bai3.png" alt="" class="mt-4 border-2 border-black">
+                </div>
+                <div class="grid grid-cols-3 gap-x-6 gap-y-4 mt-4">
+                    <input type="text" placeholder="Nhập họ tên" id="hoTen3"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                    <input type="number" placeholder="Tổng thu nhập năm" id="tongThuNhap"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                    <input type="number" placeholder="Số người phụ thuộc" id="nguoiPhuThuoc"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                </div>
+
+                <div class="flex mt-4 items-center gap-6">
+                    <button type="button" onclick="handleTinhThue()"
+                        class="cursor-pointer text-white bg-blue-700 hover:bg-blue-800 rounded-full px-10 py-2.5">Tính
+                        tiền thuế</button>
+                    <div class="bg-[#D1E7DD] border border-[#BADBCC] rounded-md h-[70px] flex-1 flex items-center p-4">
+                        <p class="text-[#0F5132]" id="result3">👉</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Bai 4 -->
+            <div class="m-[20px] hidden" id="tab4">
+                <h1 class="text-2xl">🕸️ Tính tiền cáp</h1>
+                <div>
+                    <img src="./img/bai4.png" alt="" class="mt-4 border-2 border-black">
+                </div>
+                <div class="grid grid-cols-3 gap-x-6 gap-y-4 mt-4">
+                    <select id="loaiKhachHang" onchange="handleLoaiKhachHangChange()"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white transition-all duration-300 bg-[#ECF0F3]">
+                        <option value="">Chọn loại khách hàng</option>
+                        <option value="nhaDan">Nhà dân</option>
+                        <option value="doanhNghiep">Doanh Nghiệp</option>
+                    </select>
+
+                    <input type="text" placeholder="Nhập mã khách hàng" id="maKhachHang"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                    <input type="number" placeholder="Số kênh cao cấp" id="soKenhCaoCap"
+                        class="custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                    <input type="number" placeholder="Số kết nối" id="soKetNoi"
+                        class="hidden custom__shadow_1 h-[40px] rounded-lg px-4 focus:bg-white focus:outline-none transition-all duration-300 bg-[#ECF0F3]">
+                </div>
+
+                <div class="flex mt-4 items-center gap-6">
+                    <button type="button" id="btnTinhTienCap" onclick="handleTinhTienCap ()"
+                        class="cursor-pointer text-white bg-blue-700 hover:bg-blue-800 rounded-full px-10 py-2.5">Tính
+                        tiền cáp</button>
+                    <div class="bg-[#D1E7DD] border border-[#BADBCC] rounded-md h-[70px] flex-1 flex items-center p-4">
+                        <p id="result4" class="text-[#0F5132]">👉</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="./js/main.js"></script>
+    <script src="./js/bai1.js"></script>
+    <script src="./js/bai2.js"></script>
+    <script src="./js/bai3.js"></script>
+    <script src="./js/bai4.js"></script>
+</body>
+
+</html>

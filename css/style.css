@@ -1,0 +1,32 @@
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 18px;
+}
+
+/* Ẩn arrow trên Chrome, Safari, Edge */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.gradient__bg {
+    background: linear-gradient(90deg, rgba(236, 240, 243, 1) 0%, rgba(237, 255, 166, 1) 100%);
+}
+
+.custom__shadow {
+    box-shadow: 2px 2px 7px rgba(0, 0, 0, 0.15),
+        -2px -2px 4px rgba(255, 255, 255);
+}
+
+.custom__shadow_1 {
+    box-shadow: inset 2px 2px 3px 0px rgba(0, 0, 0, 0.2), inset -2px -2px 3px 0px rgb(255, 255, 255);
+}
+
+.active-btn {
+    background: #0D6EFD !important;
+    color: #fff !important;
+    transition: all 0.3s;
+}
